@@ -1,10 +1,10 @@
-import { useMemo, useEffect, useState } from 'react'
-import styles from './Wheel.module.less'
+import { useMemo, useEffect, useState } from 'react';
+import styles from './Wheel.module.less';
 
 export interface WheelProps {
-  names: string[]
-  rotation: number
-  angularVelocity: number
+  names: string[];
+  rotation: number;
+  angularVelocity: number;
 }
 
 const COLOR_PALETTE = [
@@ -28,66 +28,67 @@ const COLOR_PALETTE = [
   '#F44336',
   '#4CAF50',
   '#FFEB3B',
-]
+];
 
 function generateColors(count: number): string[] {
-  const colors: string[] = []
+  const colors: string[] = [];
   for (let i = 0; i < count; i++) {
-    colors.push(COLOR_PALETTE[i % COLOR_PALETTE.length])
+    colors.push(COLOR_PALETTE[i % COLOR_PALETTE.length]);
   }
-  return colors
+  return colors;
 }
 
-const MAX_VELOCITY = 50
-const MAX_BLUR = 6
+const MAX_VELOCITY = 50;
+const MAX_BLUR = 6;
 
 export function Wheel({ names, rotation, angularVelocity }: WheelProps) {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setPrefersReducedMotion(mediaQuery.matches)
-    const handler = (event: MediaQueryListEvent) => setPrefersReducedMotion(event.matches)
-    mediaQuery.addEventListener('change', handler)
-    return () => mediaQuery.removeEventListener('change', handler)
-  }, [])
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPrefersReducedMotion(mediaQuery.matches);
+    const handler = (event: MediaQueryListEvent) => setPrefersReducedMotion(event.matches);
+    mediaQuery.addEventListener('change', handler);
+    return () => mediaQuery.removeEventListener('change', handler);
+  }, []);
 
   const blurIntensity = prefersReducedMotion
     ? 0
-    : Math.max(0, ((Math.abs(angularVelocity) / MAX_VELOCITY) * MAX_BLUR) - 2)
+    : Math.max(0, (Math.abs(angularVelocity) / MAX_VELOCITY) * MAX_BLUR - 2);
 
-  const displayNames = names.length > 0 ? names : Array.from({ length: 8 }, (_, i) => `Name ${i + 1}`)
+  const displayNames =
+    names.length > 0 ? names : Array.from({ length: 8 }, (_, i) => `Name ${i + 1}`);
 
   const segments = useMemo(() => {
-    const count = displayNames.length
-    if (count === 0) return []
+    const count = displayNames.length;
+    if (count === 0) return [];
 
-    const anglePerSegment = 360 / count
-    const radius = 180
-    const centerX = 200
-    const centerY = 200
+    const anglePerSegment = 360 / count;
+    const radius = 180;
+    const centerX = 200;
+    const centerY = 200;
 
     return displayNames.map((name, index) => {
-      const startAngle = index * anglePerSegment
-      const endAngle = (index + 1) * anglePerSegment
+      const startAngle = index * anglePerSegment;
+      const endAngle = (index + 1) * anglePerSegment;
 
-      const startRad = (startAngle * Math.PI) / 180
-      const endRad = (endAngle * Math.PI) / 180
+      const startRad = (startAngle * Math.PI) / 180;
+      const endRad = (endAngle * Math.PI) / 180;
 
-      const x1 = centerX + radius * Math.cos(startRad)
-      const y1 = centerY + radius * Math.sin(startRad)
-      const x2 = centerX + radius * Math.cos(endRad)
-      const y2 = centerY + radius * Math.sin(endRad)
+      const x1 = centerX + radius * Math.cos(startRad);
+      const y1 = centerY + radius * Math.sin(startRad);
+      const x2 = centerX + radius * Math.cos(endRad);
+      const y2 = centerY + radius * Math.sin(endRad);
 
-      const largeArcFlag = anglePerSegment > 180 ? 1 : 0
+      const largeArcFlag = anglePerSegment > 180 ? 1 : 0;
 
-      const pathData = `M ${centerX} ${centerY} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`
+      const pathData = `M ${centerX} ${centerY} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`;
 
-      const textAngle = startAngle + anglePerSegment / 2
-      const textRad = (textAngle * Math.PI) / 180
-      const textRadius = radius * 0.65
-      const textX = centerX + textRadius * Math.cos(textRad)
-      const textY = centerY + textRadius * Math.sin(textRad)
+      const textAngle = startAngle + anglePerSegment / 2;
+      const textRad = (textAngle * Math.PI) / 180;
+      const textRadius = radius * 0.65;
+      const textX = centerX + textRadius * Math.cos(textRad);
+      const textY = centerY + textRadius * Math.sin(textRad);
 
       return {
         name,
@@ -95,11 +96,14 @@ export function Wheel({ names, rotation, angularVelocity }: WheelProps) {
         textX,
         textY,
         textAngle,
-      }
-    })
-  }, [displayNames])
+      };
+    });
+  }, [displayNames]);
 
-  const colors = useMemo(() => generateColors(Math.max(displayNames.length, 8)), [displayNames.length])
+  const colors = useMemo(
+    () => generateColors(Math.max(displayNames.length, 8)),
+    [displayNames.length]
+  );
 
   return (
     <svg
@@ -118,9 +122,9 @@ export function Wheel({ names, rotation, angularVelocity }: WheelProps) {
           <feGaussianBlur in="SourceGraphic" stdDeviation={blurIntensity.toFixed(2)} />
         </filter>
       </defs>
-      <g 
-        transform={`rotate(${rotation}, 200, 200)`} 
-        filter={blurIntensity > 0 ? "url(#motionBlur)" : "url(#wheelShadow)"}
+      <g
+        transform={`rotate(${rotation}, 200, 200)`}
+        filter={blurIntensity > 0 ? 'url(#motionBlur)' : 'url(#wheelShadow)'}
       >
         {segments.map((segment, index) => (
           <g key={index}>
@@ -140,7 +144,7 @@ export function Wheel({ names, rotation, angularVelocity }: WheelProps) {
               dominantBaseline="middle"
               transform={`rotate(${segment.textAngle}, ${segment.textX}, ${segment.textY})`}
               style={{
-                filter: blurIntensity > 2 ? "url(#motionBlur)" : undefined,
+                filter: blurIntensity > 2 ? 'url(#motionBlur)' : undefined,
                 textShadow: '0 2px 4px rgba(0,0,0,0.8), 0 0 2px rgba(0,0,0,0.5)',
               }}
             >
@@ -149,15 +153,15 @@ export function Wheel({ names, rotation, angularVelocity }: WheelProps) {
           </g>
         ))}
       </g>
-      <circle 
-        cx="200" 
-        cy="200" 
-        r="40" 
-        fill="white" 
-        stroke="rgba(0, 0, 0, 0.1)" 
-        strokeWidth="2" 
-        filter="url(#wheelShadow)" 
+      <circle
+        cx="200"
+        cy="200"
+        r="40"
+        fill="white"
+        stroke="rgba(0, 0, 0, 0.1)"
+        strokeWidth="2"
+        filter="url(#wheelShadow)"
       />
     </svg>
-  )
+  );
 }

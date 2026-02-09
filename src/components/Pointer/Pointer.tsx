@@ -1,11 +1,11 @@
-import styles from './Pointer.module.less'
+import styles from './Pointer.module.less';
 
 export interface PointerProps {
-  isVisible?: boolean
+  isVisible?: boolean;
 }
 
 export function Pointer({ isVisible = true }: PointerProps) {
-  if (!isVisible) return null
+  if (!isVisible) return null;
 
   return (
     <svg
@@ -29,5 +29,5 @@ export function Pointer({ isVisible = true }: PointerProps) {
         filter="url(#pointerShadow)"
       />
     </svg>
-  )
+  );
 }
