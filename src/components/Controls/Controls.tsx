@@ -1,0 +1,67 @@
+import { type ChangeEvent } from 'react'
+import styles from './Controls.module.less'
+
+export interface ControlsProps {
+  names: string[]
+  onNamesChange: (names: string[]) => void
+  onSpin?: () => void
+  onCancelSpin?: () => void
+  isSpinning?: boolean
+}
+
+export function Controls({
+  names,
+  onNamesChange,
+  onSpin,
+  onCancelSpin,
+  isSpinning = false,
+}: ControlsProps) {
+  const handleInputChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
+    const text = e.target.value
+    const newNames = text.split('\n')
+    onNamesChange(newNames)
+  }
+
+  const hasNames = names.some((name) => name.trim() !== '')
+
+  return (
+    <div className={styles.controls}>
+      <label htmlFor="names-input" id="names-label" className={styles.label}>
+        Enter names (one per line)
+      </label>
+      <textarea
+        id="names-input"
+        aria-labelledby="names-label"
+        value={names.join('\n')}
+        onChange={handleInputChange}
+        disabled={isSpinning}
+        className={styles.textarea}
+      />
+
+      <div className={styles.buttons}>
+        {isSpinning ? (
+          onCancelSpin && (
+            <button
+              onClick={onCancelSpin}
+              className={styles.cancelButton}
+              aria-label="Cancel spinning"
+            >
+              Cancel spinning…
+            </button>
+          )
+        ) : (
+          onSpin && (
+            <button
+              onClick={onSpin}
+              disabled={!hasNames}
+              className={styles.spinButton}
+              aria-label={hasNames ? 'Spin the wheel' : 'Add names to spin'}
+            >
+              Spin
+            </button>
+          )
+        )}
+      </div>
+    </div>
+  )
+}
