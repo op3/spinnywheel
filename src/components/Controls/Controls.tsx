@@ -1,12 +1,13 @@
-import { type ChangeEvent } from 'react'
-import styles from './Controls.module.less'
+import { type ChangeEvent } from 'react';
+import styles from './Controls.module.less';
 
 export interface ControlsProps {
-  names: string[]
-  onNamesChange: (names: string[]) => void
-  onSpin?: () => void
-  onCancelSpin?: () => void
-  isSpinning?: boolean
+  names: string[];
+  onNamesChange: (names: string[]) => void;
+  onSpin?: () => void;
+  onCancelSpin?: () => void;
+  isSpinning?: boolean;
+  spinMessage: string;
 }
 
 export function Controls({
@@ -15,14 +16,15 @@ export function Controls({
   onSpin,
   onCancelSpin,
   isSpinning = false,
+  spinMessage,
 }: ControlsProps) {
   const handleInputChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
-    const text = e.target.value
-    const newNames = text.split('\n')
-    onNamesChange(newNames)
-  }
+    const text = e.target.value;
+    const newNames = text.split('\n');
+    onNamesChange(newNames);
+  };
 
-  const hasNames = names.some((name) => name.trim() !== '')
+  const hasNames = names.some((name) => name.trim() !== '');
 
   return (
     <div className={styles.controls}>
@@ -39,29 +41,27 @@ export function Controls({
       />
 
       <div className={styles.buttons}>
-        {isSpinning ? (
-          onCancelSpin && (
-            <button
-              onClick={onCancelSpin}
-              className={styles.cancelButton}
-              aria-label="Cancel spinning"
-            >
-              Cancel spinning…
-            </button>
-          )
-        ) : (
-          onSpin && (
-            <button
-              onClick={onSpin}
-              disabled={!hasNames}
-              className={styles.spinButton}
-              aria-label={hasNames ? 'Spin the wheel' : 'Add names to spin'}
-            >
-              Spin
-            </button>
-          )
-        )}
+        {isSpinning
+          ? onCancelSpin && (
+              <button
+                onClick={onCancelSpin}
+                className={styles.cancelButton}
+                aria-label="Cancel spinning"
+              >
+                Cancel spinning…
+              </button>
+            )
+          : onSpin && (
+              <button
+                onClick={onSpin}
+                disabled={!hasNames}
+                className={styles.spinButton}
+                aria-label={hasNames ? `${spinMessage} the wheel` : 'Add names to spin'}
+              >
+                {spinMessage}
+              </button>
+            )}
       </div>
     </div>
-  )
+  );
 }
