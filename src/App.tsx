@@ -1,9 +1,26 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { Wheel } from './components/Wheel/Wheel';
-import { Pointer } from './components/Pointer/Pointer';
-import { Controls } from './components/Controls/Controls';
-import { Confetti } from './components/Confetti/Confetti';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import styles from './App.module.less';
+import { Confetti } from './components/Confetti/Confetti';
+import { Controls } from './components/Controls/Controls';
+import { Pointer } from './components/Pointer/Pointer';
+import { Wheel } from './components/Wheel/Wheel';
+
+const getInitialNames = (): string[] => {
+  const hash = window.location.hash;
+  if (hash.startsWith('#names=')) {
+    try {
+      const encoded = hash.slice(7);
+      const decoded = atob(encoded);
+      const decodedNames = JSON.parse(decoded);
+      if (Array.isArray(decodedNames)) {
+        return decodedNames;
+      }
+    } catch (err) {
+      console.error('Failed to parse names from URL:', err);
+    }
+  }
+  return ['Alice', 'Bob', 'Charlie', 'Diana', 'Eve'];
+};
 
 const SPIN_DURATION = 8000;
 
@@ -50,7 +67,7 @@ const getSpinMessage = (spinCount: number): string => {
 };
 
 export function App() {
-  const [names, setNames] = useState<string[]>(['Alice', 'Bob', 'Charlie', 'Diana', 'Eve']);
+  const [names, setNames] = useState<string[]>(getInitialNames);
   const [rotation, setRotation] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
   const [winner, setWinner] = useState<string | null>(null);
@@ -69,22 +86,6 @@ export function App() {
     }
   }, []);
 
-  useEffect(() => {
-    const hash = window.location.hash;
-    if (hash.startsWith('#names=')) {
-      try {
-        const encoded = hash.slice(7);
-        const decoded = atob(encoded);
-        const decodedNames = JSON.parse(decoded);
-        if (Array.isArray(decodedNames)) {
-          setNames(decodedNames);
-        }
-      } catch (err) {
-        console.error('Failed to parse names from URL:', err);
-      }
-    }
-  }, []);
-
   const handleNamesChange = useCallback(
     (newNames: string[]) => {
       setNames(newNames);
@@ -93,7 +94,7 @@ export function App() {
         setWinner(null);
       }
     },
-    [updateURL, winner]
+    [updateURL, winner],
   );
 
   const handleSpin = useCallback(() => {
@@ -124,7 +125,8 @@ export function App() {
         const finalRotation = currentRotation;
 
         const angleAtArrow = (270 - finalRotation) % 360;
-        const normalizedAngle = angleAtArrow < 0 ? angleAtArrow + 360 : angleAtArrow;
+        const normalizedAngle =
+          angleAtArrow < 0 ? angleAtArrow + 360 : angleAtArrow;
         const winnerIndex = Math.floor(normalizedAngle / segmentAngle);
 
         setRotation(finalRotation);
@@ -134,13 +136,13 @@ export function App() {
         return;
       }
 
-      let velocity;
+      let velocity: number;
       if (progress < 0.1) {
         const p = progress / 0.1;
         velocity = (baseRotation / randomDuration) * (0.1 + 0.9 * p);
       } else {
         const p = (progress - 0.1) / 0.9;
-        velocity = (baseRotation / randomDuration) * (1 - Math.pow(p, 1.5));
+        velocity = (baseRotation / randomDuration) * (1 - p ** 1.5);
       }
 
       const dt = timestamp - lastTime;
@@ -176,7 +178,11 @@ export function App() {
   }, []);
 
   return (
-    <div className={styles.app} role="application" aria-label="Random name picker spinner">
+    <div
+      className={styles.app}
+      role="application"
+      aria-label="Random name picker spinner"
+    >
       <div className={styles.liveAnnouncements}>
         {isSpinning && (
           <div aria-live="assertive" aria-atomic="true">
@@ -208,7 +214,8 @@ export function App() {
       <div className={styles.winnerAnnouncement}>
         {winner && (
           <span className={styles.winnerText}>
-            Congratulations! Winner is <span className={styles.winnerName}>{winner}</span>
+            Congratulations! Winner is{' '}
+            <span className={styles.winnerName}>{winner}</span>
           </span>
         )}
       </div>

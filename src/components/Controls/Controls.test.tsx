@@ -7,7 +7,12 @@ describe('Controls', () => {
   describe('User can add names', () => {
     it('renders textarea with correct label', () => {
       render(
-        <Controls names={[]} onNamesChange={() => {}} isSpinning={false} spinMessage="Spin" />
+        <Controls
+          names={[]}
+          onNamesChange={() => {}}
+          isSpinning={false}
+          spinMessage="Spin"
+        />,
       );
 
       const textarea = screen.getByRole('textbox', { name: /enter names/i });
@@ -17,7 +22,12 @@ describe('Controls', () => {
     it('names appear in textarea when provided', () => {
       const names = ['Alice', 'Bob', 'Charlie'];
       render(
-        <Controls names={names} onNamesChange={() => {}} isSpinning={false} spinMessage="Spin" />
+        <Controls
+          names={names}
+          onNamesChange={() => {}}
+          isSpinning={false}
+          spinMessage="Spin"
+        />,
       );
 
       const textarea = screen.getByRole('textbox');
@@ -28,7 +38,12 @@ describe('Controls', () => {
       const user = userEvent.setup();
       const onNamesChange = vi.fn();
       render(
-        <Controls names={[]} onNamesChange={onNamesChange} isSpinning={false} spinMessage="Spin" />
+        <Controls
+          names={[]}
+          onNamesChange={onNamesChange}
+          isSpinning={false}
+          spinMessage="Spin"
+        />,
       );
 
       const textarea = screen.getByRole('textbox');
@@ -47,7 +62,7 @@ describe('Controls', () => {
           onSpin={() => {}}
           isSpinning={false}
           spinMessage="Spin"
-        />
+        />,
       );
 
       const spinButton = screen.getByRole('button', { name: /spin/i });
@@ -64,7 +79,7 @@ describe('Controls', () => {
           onSpin={onSpin}
           isSpinning={false}
           spinMessage="Spin"
-        />
+        />,
       );
 
       const spinButton = screen.getByRole('button', { name: /spin/i });
@@ -82,7 +97,7 @@ describe('Controls', () => {
           onCancelSpin={() => {}}
           isSpinning={true}
           spinMessage="Spin"
-        />
+        />,
       );
 
       const cancelButton = screen.getByRole('button', { name: /cancel/i });
@@ -97,7 +112,7 @@ describe('Controls', () => {
           onSpin={() => {}}
           isSpinning={false}
           spinMessage="Spin"
-        />
+        />,
       );
 
       const spinButton = screen.getByRole('button', { name: /spin/i });
@@ -108,7 +123,12 @@ describe('Controls', () => {
   describe('Textarea locking during spin', () => {
     it('textarea is disabled during spin', () => {
       render(
-        <Controls names={['Alice']} onNamesChange={() => {}} isSpinning={true} spinMessage="Spin" />
+        <Controls
+          names={['Alice']}
+          onNamesChange={() => {}}
+          isSpinning={true}
+          spinMessage="Spin"
+        />,
       );
 
       const textarea = screen.getByRole('textbox');
@@ -122,7 +142,7 @@ describe('Controls', () => {
           onNamesChange={() => {}}
           isSpinning={false}
           spinMessage="Spin"
-        />
+        />,
       );
 
       const textarea = screen.getByRole('textbox');

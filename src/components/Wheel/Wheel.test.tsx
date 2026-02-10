@@ -5,7 +5,13 @@ import { Wheel } from './Wheel';
 describe('Wheel', () => {
   describe('Rendering wheel segments', () => {
     it('renders wheel with correct number of segments', () => {
-      render(<Wheel names={['Alice', 'Bob', 'Charlie']} rotation={0} angularVelocity={0} />);
+      render(
+        <Wheel
+          names={['Alice', 'Bob', 'Charlie']}
+          rotation={0}
+          angularVelocity={0}
+        />,
+      );
 
       const wheel = screen.getByRole('img', { hidden: true });
       expect(wheel).toBeInTheDocument();

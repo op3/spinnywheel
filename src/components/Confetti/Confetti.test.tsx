@@ -14,7 +14,9 @@ describe('Confetti', () => {
     it('renders when showing', () => {
       const { container } = render(<Confetti isShowing={true} />);
 
-      const particles = container.querySelectorAll('[data-testid^="confetti-particle-"]');
+      const particles = container.querySelectorAll(
+        '[data-testid^="confetti-particle-"]',
+      );
       expect(particles.length).toBeGreaterThan(0);
     });
   });
@@ -23,14 +25,18 @@ describe('Confetti', () => {
     it('renders multiple particles', () => {
       const { container } = render(<Confetti isShowing={true} />);
 
-      const particles = container.querySelectorAll('[data-testid^="confetti-particle-"]');
+      const particles = container.querySelectorAll(
+        '[data-testid^="confetti-particle-"]',
+      );
       expect(particles.length).toBe(320);
     });
 
     it('particles have different colors', () => {
       const { container } = render(<Confetti isShowing={true} />);
 
-      const particles = container.querySelectorAll('[data-testid^="confetti-particle-"]');
+      const particles = container.querySelectorAll(
+        '[data-testid^="confetti-particle-"]',
+      );
       const colors = new Set();
 
       particles.forEach((particle) => {

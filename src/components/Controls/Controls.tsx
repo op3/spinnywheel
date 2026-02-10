@@ -1,4 +1,4 @@
-import { type ChangeEvent } from 'react';
+import type { ChangeEvent } from 'react';
 import styles from './Controls.module.less';
 
 export interface ControlsProps {
@@ -44,6 +44,7 @@ export function Controls({
         {isSpinning
           ? onCancelSpin && (
               <button
+                type="button"
                 onClick={onCancelSpin}
                 className={styles.cancelButton}
                 aria-label="Cancel spinning"
@@ -53,10 +54,13 @@ export function Controls({
             )
           : onSpin && (
               <button
+                type="button"
                 onClick={onSpin}
                 disabled={!hasNames}
                 className={styles.spinButton}
-                aria-label={hasNames ? `${spinMessage} the wheel` : 'Add names to spin'}
+                aria-label={
+                  hasNames ? `${spinMessage} the wheel` : 'Add names to spin'
+                }
               >
                 {spinMessage}
               </button>

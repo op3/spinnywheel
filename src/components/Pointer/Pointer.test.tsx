@@ -24,7 +24,10 @@ describe('Pointer', () => {
       render(<Pointer isVisible={true} />);
 
       const pointer = screen.getByRole('img');
-      expect(pointer).toHaveAttribute('aria-label', 'Pointer indicating current selection');
+      expect(pointer).toHaveAttribute(
+        'aria-label',
+        'Pointer indicating current selection',
+      );
     });
   });
 

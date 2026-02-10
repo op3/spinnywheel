@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App';
 
 describe('App', () => {
@@ -47,7 +47,9 @@ describe('App', () => {
       await user.click(spinButton);
 
       await waitFor(() => {
-        expect(screen.getByRole('button', { name: /cancel/i })).toBeInTheDocument();
+        expect(
+          screen.getByRole('button', { name: /cancel/i }),
+        ).toBeInTheDocument();
       });
     });
 
@@ -79,7 +81,7 @@ describe('App', () => {
           const winner = screen.queryByText(/winner is/i);
           expect(winner).toBeInTheDocument();
         },
-        { timeout: 6000 }
+        { timeout: 6000 },
       );
     });
   });
@@ -121,7 +123,7 @@ describe('App', () => {
           const winner = screen.queryByText(/winner is/i);
           expect(winner).toBeInTheDocument();
         },
-        { timeout: 6000 }
+        { timeout: 6000 },
       );
     });
   });

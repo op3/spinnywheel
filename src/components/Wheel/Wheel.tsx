@@ -1,4 +1,4 @@
-import { useMemo, useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import styles from './Wheel.module.less';
 
 export interface WheelProps {
@@ -42,12 +42,14 @@ const MAX_VELOCITY = 50;
 const MAX_BLUR = 6;
 
 export function Wheel({ names, rotation, angularVelocity }: WheelProps) {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotion(mediaQuery.matches);
-    const handler = (event: MediaQueryListEvent) => setPrefersReducedMotion(event.matches);
+    const handler = (event: MediaQueryListEvent) =>
+      setPrefersReducedMotion(event.matches);
     mediaQuery.addEventListener('change', handler);
     return () => mediaQuery.removeEventListener('change', handler);
   }, []);
@@ -57,7 +59,9 @@ export function Wheel({ names, rotation, angularVelocity }: WheelProps) {
     : Math.max(0, (Math.abs(angularVelocity) / MAX_VELOCITY) * MAX_BLUR - 2);
 
   const displayNames =
-    names.length > 0 ? names : Array.from({ length: 8 }, (_, i) => `Name ${i + 1}`);
+    names.length > 0
+      ? names
+      : Array.from({ length: 8 }, (_, i) => `Name ${i + 1}`);
 
   const segments = useMemo(() => {
     const count = displayNames.length;
@@ -102,7 +106,7 @@ export function Wheel({ names, rotation, angularVelocity }: WheelProps) {
 
   const colors = useMemo(
     () => generateColors(Math.max(displayNames.length, 8)),
-    [displayNames.length]
+    [displayNames.length],
   );
 
   return (
@@ -119,7 +123,10 @@ export function Wheel({ names, rotation, angularVelocity }: WheelProps) {
           <feDropShadow dx="0" dy="4" stdDeviation="8" floodOpacity="0.4" />
         </filter>
         <filter id="motionBlur">
-          <feGaussianBlur in="SourceGraphic" stdDeviation={blurIntensity.toFixed(2)} />
+          <feGaussianBlur
+            in="SourceGraphic"
+            stdDeviation={blurIntensity.toFixed(2)}
+          />
         </filter>
       </defs>
       <g
@@ -145,7 +152,8 @@ export function Wheel({ names, rotation, angularVelocity }: WheelProps) {
               transform={`rotate(${segment.textAngle}, ${segment.textX}, ${segment.textY})`}
               style={{
                 filter: blurIntensity > 2 ? 'url(#motionBlur)' : undefined,
-                textShadow: '0 2px 4px rgba(0,0,0,0.8), 0 0 2px rgba(0,0,0,0.5)',
+                textShadow:
+                  '0 2px 4px rgba(0,0,0,0.8), 0 0 2px rgba(0,0,0,0.5)',
               }}
             >
               {segment.name}
