@@ -19,14 +19,14 @@ const COLORS = [
   '#FF9800',
 ];
 
-function pseudoRandom(index: number): number {
+const pseudoRandom = (index: number): number => {
   const x = Math.sin(index * 12.9898) * 43758.5453;
   return x - Math.floor(x);
-}
+};
 
-function seededRandomRange(min: number, max: number, seed: number): number {
+const seededRandomRange = (min: number, max: number, seed: number): number => {
   return pseudoRandom(seed) * (max - min) + min;
-}
+};
 
 interface Particle {
   id: number;
@@ -41,7 +41,7 @@ interface Particle {
   opacity: number;
 }
 
-function createParticles(showingCount: number): Particle[] {
+const createParticles = (showingCount: number): Particle[] => {
   return Array.from({ length: PARTICLE_COUNT }, (_, i) => {
     const seedBase = showingCount * 1000;
     const angle = seededRandomRange(0, Math.PI * 2, seedBase + i * 3);
@@ -66,9 +66,9 @@ function createParticles(showingCount: number): Particle[] {
       opacity: 1,
     };
   });
-}
+};
 
-export function Confetti({ isShowing }: ConfettiProps) {
+export const Confetti = ({ isShowing }: ConfettiProps) => {
   const [particles, setParticles] = useState<Particle[]>([]);
   const [showingCount, setShowCount] = useState(0);
   const [wasShowing, setWasShowing] = useState(false);
@@ -164,4 +164,4 @@ export function Confetti({ isShowing }: ConfettiProps) {
       ))}
     </div>
   );
-}
+};

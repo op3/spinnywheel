@@ -4,7 +4,7 @@ export interface PointerProps {
   isVisible?: boolean;
 }
 
-export function Pointer({ isVisible = true }: PointerProps) {
+export const Pointer = ({ isVisible = true }: PointerProps) => {
   if (!isVisible) return null;
 
   return (
@@ -30,4 +30,4 @@ export function Pointer({ isVisible = true }: PointerProps) {
       />
     </svg>
   );
-}
+};

@@ -65,7 +65,7 @@ const getSpinMessage = (spinCount: number): string =>
       ? 'Spin again.'
       : SPIN_MESSAGES[Math.floor(Math.random() * SPIN_MESSAGES.length)]!;
 
-export function App() {
+export const App = () => {
   const [names, setNames] = useState<string[]>(getInitialNames);
   const [rotation, setRotation] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
@@ -206,4 +206,4 @@ export function App() {
       />
     </div>
   );
-}
+};

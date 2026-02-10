@@ -10,14 +10,14 @@ export interface ControlsProps {
   spinMessage: string;
 }
 
-export function Controls({
+export const Controls = ({
   names,
   onNamesChange,
   onSpin,
   onCancelSpin,
   isSpinning = false,
   spinMessage,
-}: ControlsProps) {
+}: ControlsProps) => {
   const handleInputChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     const text = e.target.value;
     const newNames = text.split('\n');
@@ -68,4 +68,4 @@ export function Controls({
       </div>
     </div>
   );
-}
+};

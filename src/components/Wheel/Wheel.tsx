@@ -30,18 +30,18 @@ const COLOR_PALETTE = [
   '#FFEB3B',
 ];
 
-function generateColors(count: number): string[] {
+const generateColors = (count: number): string[] => {
   const colors: string[] = [];
   for (let i = 0; i < count; i++) {
     colors.push(COLOR_PALETTE[i % COLOR_PALETTE.length]!);
   }
   return colors;
-}
+};
 
 const MAX_VELOCITY = 50;
 const MAX_BLUR = 6;
 
-export function Wheel({ names, rotation, angularVelocity }: WheelProps) {
+export const Wheel = ({ names, rotation, angularVelocity }: WheelProps) => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
@@ -175,4 +175,4 @@ export function Wheel({ names, rotation, angularVelocity }: WheelProps) {
       />
     </svg>
   );
-}
+};
