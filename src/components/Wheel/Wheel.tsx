@@ -59,16 +59,14 @@ export function Wheel({ names, rotation, angularVelocity }: WheelProps) {
     : Math.max(0, (Math.abs(angularVelocity) / MAX_VELOCITY) * MAX_BLUR - 2);
 
   const displayNames =
-    names.length > 0
-      ? names
-      : Array.from({ length: 8 }, (_, i) => `Name ${i + 1}`);
+    names.length > 0 ? names : Array.from({ length: 8 }, () => '');
 
   const segments = useMemo(() => {
     const count = displayNames.length;
     if (count === 0) return [];
 
     const anglePerSegment = 360 / count;
-    const radius = 180;
+    const radius = count === 1 ? 180 : 180;
     const centerX = 200;
     const centerY = 200;
 
@@ -86,7 +84,12 @@ export function Wheel({ names, rotation, angularVelocity }: WheelProps) {
 
       const largeArcFlag = anglePerSegment > 180 ? 1 : 0;
 
-      const pathData = `M ${centerX} ${centerY} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`;
+      let pathData: string;
+      if (count === 1) {
+        pathData = `M ${centerX} ${centerY - radius} A ${radius} ${radius} 0 1 1 ${centerX} ${centerY + radius} A ${radius} ${radius} 0 1 1 ${centerX} ${centerY - radius} Z`;
+      } else {
+        pathData = `M ${centerX} ${centerY} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`;
+      }
 
       const textAngle = startAngle + anglePerSegment / 2;
       const textRad = (textAngle * Math.PI) / 180;
@@ -134,7 +137,7 @@ export function Wheel({ names, rotation, angularVelocity }: WheelProps) {
         filter={blurIntensity > 0 ? 'url(#motionBlur)' : 'url(#wheelShadow)'}
       >
         {segments.map((segment, index) => (
-          <g key={index}>
+          <g key={`${segment.name}-${index}`}>
             <path
               d={segment.pathData}
               fill={colors[index]}

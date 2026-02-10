@@ -24,7 +24,7 @@ export function Controls({
     onNamesChange(newNames);
   };
 
-  const hasNames = names.some((name) => name.trim() !== '');
+  const hasNames = names.length > 0;
 
   return (
     <div className={styles.controls}>

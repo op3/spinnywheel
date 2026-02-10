@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import styles from './App.module.less';
 import { Confetti } from './components/Confetti/Confetti';
 import { Controls } from './components/Controls/Controls';
@@ -58,13 +58,12 @@ const SPIN_MESSAGES = [
   'Wheel check',
 ];
 
-const getSpinMessage = (spinCount: number): string => {
-  if (spinCount === 0) return 'Spin';
-  if (spinCount === 1) return 'Spin again.';
-
-  const randomIndex = Math.floor(Math.random() * SPIN_MESSAGES.length);
-  return SPIN_MESSAGES[randomIndex];
-};
+const getSpinMessage = (spinCount: number): string =>
+  spinCount === 0
+    ? 'Spin'
+    : spinCount === 1
+      ? 'Spin again.'
+      : SPIN_MESSAGES[Math.floor(Math.random() * SPIN_MESSAGES.length)];
 
 export function App() {
   const [names, setNames] = useState<string[]>(getInitialNames);
@@ -76,30 +75,26 @@ export function App() {
 
   const animationRef = useRef<number | undefined>(undefined);
 
-  const updateURL = useCallback((newNames: string[]) => {
-    const validNames = newNames.filter((name) => name.trim() !== '');
-    if (validNames.length > 0) {
-      const encoded = btoa(JSON.stringify(validNames));
-      window.location.hash = `#names=${encoded}`;
-    } else {
-      window.location.hash = '';
-    }
-  }, []);
+  const spinMessage = useMemo(() => getSpinMessage(spinCount), [spinCount]);
 
   const handleNamesChange = useCallback(
     (newNames: string[]) => {
       setNames(newNames);
-      updateURL(newNames);
+      const validNames = newNames.filter((name) => name.trim() !== '');
+      if (validNames.length > 0) {
+        window.location.hash = `#names=${btoa(JSON.stringify(validNames))}`;
+      } else {
+        window.location.hash = '';
+      }
       if (winner) {
         setWinner(null);
       }
     },
-    [updateURL, winner],
+    [winner],
   );
 
   const handleSpin = useCallback(() => {
-    const validNames = names.filter((name) => name.trim() !== '');
-    if (isSpinning || validNames.length === 0) return;
+    if (isSpinning) return;
 
     setSpinCount((prev) => prev + 1);
     setWinner(null);
@@ -111,9 +106,9 @@ export function App() {
     let lastTime = startTime;
 
     const randomDuration = SPIN_DURATION + (Math.random() - 0.5) * 2000;
-
-    const segmentAngle = 360 / validNames.length;
-
+    const allSegments =
+      names.length > 0 ? names : Array.from({ length: 8 }, () => '');
+    const segmentAngle = 360 / allSegments.length;
     const totalRotations = 8 + Math.floor(Math.random() * 4);
     const baseRotation = totalRotations * 360;
 
@@ -123,32 +118,27 @@ export function App() {
 
       if (progress >= 1) {
         const finalRotation = currentRotation;
-
         const angleAtArrow = (270 - finalRotation) % 360;
         const normalizedAngle =
           angleAtArrow < 0 ? angleAtArrow + 360 : angleAtArrow;
-        const winnerIndex = Math.floor(normalizedAngle / segmentAngle);
+        const winnerName =
+          allSegments[Math.floor(normalizedAngle / segmentAngle)];
 
         setRotation(finalRotation);
         setVelocity(0);
         setIsSpinning(false);
-        setWinner(validNames[winnerIndex]);
+        setWinner(winnerName);
         return;
       }
 
-      let velocity: number;
-      if (progress < 0.1) {
-        const p = progress / 0.1;
-        velocity = (baseRotation / randomDuration) * (0.1 + 0.9 * p);
-      } else {
-        const p = (progress - 0.1) / 0.9;
-        velocity = (baseRotation / randomDuration) * (1 - p ** 1.5);
-      }
+      const velocity =
+        (baseRotation / randomDuration) *
+        (progress < 0.1
+          ? 0.1 + 0.9 * (progress / 0.1)
+          : 1 - ((progress - 0.1) / 0.9) ** 1.5);
 
-      const dt = timestamp - lastTime;
+      currentRotation += velocity * (timestamp - lastTime);
       lastTime = timestamp;
-
-      currentRotation += velocity * dt;
 
       setRotation(currentRotation);
       setVelocity(velocity);
@@ -161,21 +151,18 @@ export function App() {
 
   const handleCancelSpin = useCallback(() => {
     if (!isSpinning) return;
-    if (animationRef.current) {
-      cancelAnimationFrame(animationRef.current);
-    }
+    if (animationRef.current) cancelAnimationFrame(animationRef.current);
     setIsSpinning(false);
     setVelocity(0);
     setWinner(null);
   }, [isSpinning]);
 
-  useEffect(() => {
-    return () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
-    };
-  }, []);
+  useEffect(
+    () => () => {
+      if (animationRef.current) cancelAnimationFrame(animationRef.current);
+    },
+    [],
+  );
 
   return (
     <div
@@ -183,23 +170,31 @@ export function App() {
       role="application"
       aria-label="Random name picker spinner"
     >
-      <div className={styles.liveAnnouncements}>
-        {isSpinning && (
-          <div aria-live="assertive" aria-atomic="true">
-            Spinning the wheel...
-          </div>
-        )}
-        {winner && (
-          <div aria-live="assertive" aria-atomic="true">
-            Winner is {winner}! Congratulations!
-          </div>
-        )}
-      </div>
-
       <div className={styles.wheelContainer}>
         <Pointer />
         <Wheel names={names} rotation={rotation} angularVelocity={velocity} />
       </div>
+
+      <div className={styles.winnerAnnouncementWrapper}>
+        {winner !== null && (
+          <div
+            className={styles.winnerAnnouncement}
+            aria-live="assertive"
+            aria-atomic="true"
+          >
+            <span className={styles.winnerText}>
+              Congratulations! Winner is{' '}
+              {winner.trim() ? (
+                <span className={styles.winnerName}>{winner}</span>
+              ) : (
+                'no one'
+              )}
+            </span>
+          </div>
+        )}
+      </div>
+
+      {winner !== null && <Confetti isShowing={true} />}
 
       <Controls
         names={names}
@@ -207,18 +202,8 @@ export function App() {
         onSpin={handleSpin}
         onCancelSpin={handleCancelSpin}
         isSpinning={isSpinning}
-        spinMessage={getSpinMessage(spinCount)}
+        spinMessage={spinMessage}
       />
-
-      {winner && <Confetti isShowing={true} />}
-      <div className={styles.winnerAnnouncement}>
-        {winner && (
-          <span className={styles.winnerText}>
-            Congratulations! Winner is{' '}
-            <span className={styles.winnerName}>{winner}</span>
-          </span>
-        )}
-      </div>
     </div>
   );
 }
