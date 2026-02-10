@@ -61,7 +61,7 @@ function createParticles(showingCount: number): Particle[] {
       color:
         COLORS[
           Math.floor(seededRandomRange(0, COLORS.length, seedBase + i * 3 + 4))
-        ],
+        ]!,
       size: seededRandomRange(6, 14, seedBase + i * 3 + 5),
       opacity: 1,
     };

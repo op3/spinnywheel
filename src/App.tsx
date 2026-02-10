@@ -63,7 +63,7 @@ const getSpinMessage = (spinCount: number): string =>
     ? 'Spin'
     : spinCount === 1
       ? 'Spin again.'
-      : SPIN_MESSAGES[Math.floor(Math.random() * SPIN_MESSAGES.length)];
+      : SPIN_MESSAGES[Math.floor(Math.random() * SPIN_MESSAGES.length)]!;
 
 export function App() {
   const [names, setNames] = useState<string[]>(getInitialNames);
@@ -122,7 +122,7 @@ export function App() {
         const normalizedAngle =
           angleAtArrow < 0 ? angleAtArrow + 360 : angleAtArrow;
         const winnerName =
-          allSegments[Math.floor(normalizedAngle / segmentAngle)];
+          allSegments[Math.floor(normalizedAngle / segmentAngle)]!;
 
         setRotation(finalRotation);
         setVelocity(0);

@@ -26,9 +26,9 @@ describe('Wheel', () => {
 
       expect(paths.length).toBe(names.length);
 
-      const firstFill = paths[0].getAttribute('fill');
-      const secondFill = paths[1].getAttribute('fill');
-      const thirdFill = paths[2].getAttribute('fill');
+      const firstFill = paths[0]?.getAttribute('fill');
+      const secondFill = paths[1]?.getAttribute('fill');
+      const thirdFill = paths[2]?.getAttribute('fill');
 
       expect(firstFill).toBeTruthy();
       expect(secondFill).toBeTruthy();
@@ -46,7 +46,7 @@ describe('Wheel', () => {
 
       expect(texts.length).toBe(names.length);
       names.forEach((name, index) => {
-        expect(texts[index].textContent).toBe(name);
+        expect(texts[index]?.textContent).toBe(name);
       });
     });
   });

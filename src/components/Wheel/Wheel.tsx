@@ -33,7 +33,7 @@ const COLOR_PALETTE = [
 function generateColors(count: number): string[] {
   const colors: string[] = [];
   for (let i = 0; i < count; i++) {
-    colors.push(COLOR_PALETTE[i % COLOR_PALETTE.length]);
+    colors.push(COLOR_PALETTE[i % COLOR_PALETTE.length]!);
   }
   return colors;
 }
