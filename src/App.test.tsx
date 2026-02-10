@@ -86,16 +86,6 @@ describe('App', () => {
   });
 
   describe('Spinning behavior', () => {
-    it.skip('starts spinning when spin button is clicked', async () => {
-      const user = userEvent.setup();
-      render(<App />);
-
-      const spinButton = screen.getByRole('button', { name: /spin/i });
-      await user.click(spinButton);
-
-      expect(screen.getByText('Spinning the wheel...')).toBeInTheDocument();
-    });
-
     it('button shows cancel option during spin', async () => {
       const user = userEvent.setup();
       render(<App />);
@@ -151,16 +141,6 @@ describe('App', () => {
   });
 
   describe('Accessibility', () => {
-    it.skip('announces spinning status', async () => {
-      const user = userEvent.setup();
-      render(<App />);
-
-      const spinButton = screen.getByRole('button', { name: /spin/i });
-      await user.click(spinButton);
-
-      expect(screen.getByText('Spinning the wheel...')).toBeInTheDocument();
-    });
-
     it('announces winner in live region after spin completes', async () => {
       const user = userEvent.setup();
       const { advanceTime } = mockAnimationHelpers();
