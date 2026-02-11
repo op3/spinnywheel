@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import type { ChangeEvent } from 'react';
-import { useCallback, useRef, useState } from 'react';
+import type { ChangeEvent, KeyboardEvent } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import './Controls.less';
 
 export interface ControlsProps {
@@ -24,6 +24,7 @@ export const Controls = ({
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isToastExiting, setIsToastExiting] = useState(false);
+  const [isTextareaFocused, setIsTextareaFocused] = useState(false);
   const timerRef = useRef<number | undefined>(undefined);
 
   const showToast = useCallback((message: string) => {
@@ -63,6 +64,45 @@ export const Controls = ({
     onNamesChange(shuffled);
     showToast('Order randomized');
   }, [names, onNamesChange, showToast]);
+
+  const handleTextareaKeyDown = useCallback(
+    (e: KeyboardEvent<HTMLTextAreaElement>) => {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        if (onSpin && !isSpinning && names.length > 0) {
+          onSpin();
+        }
+      }
+    },
+    [onSpin, isSpinning, names],
+  );
+
+  const handleGlobalKeyDown = useCallback(
+    (e: globalThis.KeyboardEvent) => {
+      if (
+        e.key === 'Enter' &&
+        !isTextareaFocused &&
+        !isSpinning &&
+        names.length > 0
+      ) {
+        e.preventDefault();
+        if (onSpin) {
+          onSpin();
+        }
+      }
+    },
+    [isTextareaFocused, isSpinning, names, onSpin],
+  );
+
+  useEffect(() => {
+    if (onSpin) {
+      window.addEventListener('keydown', handleGlobalKeyDown);
+      return () => {
+        window.removeEventListener('keydown', handleGlobalKeyDown);
+      };
+    }
+    return undefined;
+  }, [handleGlobalKeyDown, onSpin]);
 
   const hasNames = names.length > 0;
 
@@ -112,6 +152,9 @@ export const Controls = ({
         aria-labelledby="names-label"
         value={names.join('\n')}
         onChange={handleInputChange}
+        onKeyDown={handleTextareaKeyDown}
+        onFocus={() => setIsTextareaFocused(true)}
+        onBlur={() => setIsTextareaFocused(false)}
         disabled={isSpinning}
         className={'controls__textarea'}
       />

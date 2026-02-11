@@ -446,4 +446,123 @@ describe('Controls', () => {
       expect(screen.queryAllByRole('status')).toHaveLength(1);
     });
   });
+
+  describe('Keyboard shortcuts', () => {
+    it('triggers spin when Ctrl+Enter is pressed in textarea', async () => {
+      const user = userEvent.setup();
+      const onSpin = vi.fn();
+      const onNamesChange = vi.fn();
+      render(
+        <Controls
+          names={['Alice', 'Bob']}
+          onNamesChange={onNamesChange}
+          onSpin={onSpin}
+          isSpinning={false}
+          spinMessage="Spin"
+        />,
+      );
+
+      const textarea = screen.getByRole('textbox');
+      await user.click(textarea);
+      await user.keyboard('{Control>}{Enter}{/Control}');
+
+      expect(onSpin).toHaveBeenCalled();
+    });
+
+    it('does not trigger spin when only Enter is pressed in textarea', async () => {
+      const user = userEvent.setup();
+      const onSpin = vi.fn();
+      const onNamesChange = vi.fn();
+      render(
+        <Controls
+          names={['Alice']}
+          onNamesChange={onNamesChange}
+          onSpin={onSpin}
+          isSpinning={false}
+          spinMessage="Spin"
+        />,
+      );
+
+      const textarea = screen.getByRole('textbox');
+      await user.click(textarea);
+      await user.keyboard('Bob');
+
+      expect(onNamesChange).toHaveBeenCalled();
+      expect(onSpin).not.toHaveBeenCalled();
+    });
+
+    it('does not trigger spin when Ctrl+Enter is pressed in textarea while spinning', async () => {
+      const user = userEvent.setup();
+      const onSpin = vi.fn();
+      render(
+        <Controls
+          names={['Alice']}
+          onNamesChange={() => {}}
+          onSpin={onSpin}
+          isSpinning={true}
+          spinMessage="Spin"
+        />,
+      );
+
+      const textarea = screen.getByRole('textbox');
+      await user.click(textarea);
+      await user.keyboard('{Control>}{Enter}{/Control}');
+
+      expect(onSpin).not.toHaveBeenCalled();
+    });
+
+    it('triggers spin when Enter is pressed outside textarea', async () => {
+      const user = userEvent.setup();
+      const onSpin = vi.fn();
+      render(
+        <Controls
+          names={['Alice', 'Bob']}
+          onNamesChange={() => {}}
+          onSpin={onSpin}
+          isSpinning={false}
+          spinMessage="Spin"
+        />,
+      );
+
+      await user.keyboard('{Enter}');
+
+      expect(onSpin).toHaveBeenCalled();
+    });
+
+    it('does not trigger spin when Enter is pressed outside textarea while spinning', async () => {
+      const user = userEvent.setup();
+      const onSpin = vi.fn();
+      render(
+        <Controls
+          names={['Alice']}
+          onNamesChange={() => {}}
+          onSpin={onSpin}
+          isSpinning={true}
+          spinMessage="Spin"
+        />,
+      );
+
+      await user.keyboard('{Enter}');
+
+      expect(onSpin).not.toHaveBeenCalled();
+    });
+
+    it('does not trigger spin when Enter is pressed outside textarea with no names', async () => {
+      const user = userEvent.setup();
+      const onSpin = vi.fn();
+      render(
+        <Controls
+          names={[]}
+          onNamesChange={() => {}}
+          onSpin={onSpin}
+          isSpinning={false}
+          spinMessage="Spin"
+        />,
+      );
+
+      await user.keyboard('{Enter}');
+
+      expect(onSpin).not.toHaveBeenCalled();
+    });
+  });
 });
