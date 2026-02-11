@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import styles from './Confetti.module.less';
+import './Confetti.less';
 
 export interface ConfettiProps {
   isShowing: boolean;
@@ -147,12 +147,12 @@ export const Confetti = ({ isShowing }: ConfettiProps) => {
   if (!isShowing) return null;
 
   return (
-    <div className={styles.confetti} data-testid="confetti" aria-hidden="true">
+    <div className={'confetti'} data-testid="confetti" aria-hidden="true">
       {displayParticles.map((particle) => (
         <div
           key={particle.id}
           data-testid={`confetti-particle-${particle.id}`}
-          className={styles.particle}
+          className={'particle'}
           style={{
             transform: `translate(${particle.x}px, ${particle.y}px) rotate(${particle.rotation}deg)`,
             opacity: particle.opacity,

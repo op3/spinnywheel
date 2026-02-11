@@ -1,5 +1,5 @@
 import type { ChangeEvent } from 'react';
-import styles from './Controls.module.less';
+import './Controls.less';
 
 export interface ControlsProps {
   names: string[];
@@ -27,8 +27,8 @@ export const Controls = ({
   const hasNames = names.length > 0;
 
   return (
-    <div className={styles.controls}>
-      <label htmlFor="names-input" id="names-label" className={styles.label}>
+    <div className={'controls'}>
+      <label htmlFor="names-input" id="names-label" className={'label'}>
         Enter names (one per line)
       </label>
       <textarea
@@ -37,16 +37,16 @@ export const Controls = ({
         value={names.join('\n')}
         onChange={handleInputChange}
         disabled={isSpinning}
-        className={styles.textarea}
+        className={'textarea'}
       />
 
-      <div className={styles.buttons}>
+      <div className={'buttons'}>
         {isSpinning
           ? onCancelSpin && (
               <button
                 type="button"
                 onClick={onCancelSpin}
-                className={styles.cancelButton}
+                className={'cancelButton'}
                 aria-label="Cancel spinning"
               >
                 Cancel spinning…
@@ -57,7 +57,7 @@ export const Controls = ({
                 type="button"
                 onClick={onSpin}
                 disabled={!hasNames}
-                className={styles.spinButton}
+                className={'spinButton'}
                 aria-label={
                   hasNames ? `${spinMessage} the wheel` : 'Add names to spin'
                 }

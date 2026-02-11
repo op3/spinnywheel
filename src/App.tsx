@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import styles from './App.module.less';
+import './App.less';
 import { Confetti } from './components/Confetti/Confetti';
 import { Controls } from './components/Controls/Controls';
 import { Pointer } from './components/Pointer/Pointer';
@@ -169,26 +169,26 @@ export const App = () => {
 
   return (
     <div
-      className={styles.app}
+      className={'app'}
       role="application"
       aria-label="Random name picker spinner"
     >
-      <div className={styles.wheelContainer}>
+      <div className={'wheelContainer'}>
         <Pointer />
         <Wheel names={names} rotation={rotation} angularVelocity={velocity} />
       </div>
 
-      <div className={styles.winnerAnnouncementWrapper}>
+      <div className={'winnerAnnouncementWrapper'}>
         {winner !== null && (
           <div
-            className={styles.winnerAnnouncement}
+            className={'winnerAnnouncement'}
             aria-live="assertive"
             aria-atomic="true"
           >
-            <span className={styles.winnerText}>
+            <span className={'winnerText'}>
               Congratulations! Winner is{' '}
               {winner.trim() ? (
-                <span className={styles.winnerName}>{winner}</span>
+                <span className={'winnerName'}>{winner}</span>
               ) : (
                 'no one'
               )}

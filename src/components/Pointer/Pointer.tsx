@@ -1,4 +1,4 @@
-import styles from './Pointer.module.less';
+import './Pointer.less';
 
 export interface PointerProps {
   isVisible?: boolean;
@@ -11,7 +11,7 @@ export const Pointer = ({ isVisible = true }: PointerProps) => {
     <svg
       role="img"
       aria-label="Pointer indicating current selection"
-      className={styles.pointer}
+      className={'pointer'}
       viewBox="0 0 60 70"
       width="60"
       height="70"

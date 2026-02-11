@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import styles from './Wheel.module.less';
+import './Wheel.less';
 
 export interface WheelProps {
   names: string[];
@@ -116,7 +116,7 @@ export const Wheel = ({ names, rotation, angularVelocity }: WheelProps) => {
     <svg
       role="img"
       aria-hidden="true"
-      className={styles.wheel}
+      className={'wheel'}
       viewBox="0 0 400 400"
       width="400"
       height="400"
