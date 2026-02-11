@@ -28,7 +28,11 @@ export const Controls = ({
 
   return (
     <div className={'controls'}>
-      <label htmlFor="names-input" id="names-label" className={'label'}>
+      <label
+        htmlFor="names-input"
+        id="names-label"
+        className={'controls__label'}
+      >
         Enter names (one per line)
       </label>
       <textarea
@@ -37,16 +41,16 @@ export const Controls = ({
         value={names.join('\n')}
         onChange={handleInputChange}
         disabled={isSpinning}
-        className={'textarea'}
+        className={'controls__textarea'}
       />
 
-      <div className={'buttons'}>
+      <div className={'controls__buttons'}>
         {isSpinning
           ? onCancelSpin && (
               <button
                 type="button"
                 onClick={onCancelSpin}
-                className={'cancelButton'}
+                className={'button button--cancel'}
                 aria-label="Cancel spinning"
               >
                 Cancel spinning…
@@ -57,7 +61,7 @@ export const Controls = ({
                 type="button"
                 onClick={onSpin}
                 disabled={!hasNames}
-                className={'spinButton'}
+                className={'button button--spin'}
                 aria-label={
                   hasNames ? `${spinMessage} the wheel` : 'Add names to spin'
                 }

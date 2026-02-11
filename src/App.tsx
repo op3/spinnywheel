@@ -178,17 +178,17 @@ export const App = () => {
         <Wheel names={names} rotation={rotation} angularVelocity={velocity} />
       </div>
 
-      <div className={'winnerAnnouncementWrapper'}>
+      <div className={'winner'}>
         {winner !== null && (
           <div
-            className={'winnerAnnouncement'}
+            className={'winner__announcement'}
             aria-live="assertive"
             aria-atomic="true"
           >
-            <span className={'winnerText'}>
+            <span className={'winner__text'}>
               Congratulations! Winner is{' '}
               {winner.trim() ? (
-                <span className={'winnerName'}>{winner}</span>
+                <span className={'winner__name'}>{winner}</span>
               ) : (
                 'no one'
               )}

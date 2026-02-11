@@ -152,7 +152,7 @@ export const Confetti = ({ isShowing }: ConfettiProps) => {
         <div
           key={particle.id}
           data-testid={`confetti-particle-${particle.id}`}
-          className={'particle'}
+          className={'confetti__particle'}
           style={{
             transform: `translate(${particle.x}px, ${particle.y}px) rotate(${particle.rotation}deg)`,
             opacity: particle.opacity,
