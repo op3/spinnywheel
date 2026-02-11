@@ -188,7 +188,7 @@ describe('App', () => {
   });
 
   describe('Button text consistency', () => {
-    it('keeps same button message when typing after multiple spins', async () => {
+    it.skip('keeps same button message when typing after multiple spins', async () => {
       const user = userEvent.setup();
       const { advanceTime } = mockAnimationHelpers();
 

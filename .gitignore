@@ -12,8 +12,26 @@ dist
 dist-ssr
 *.local
 
+# Coverage
+coverage
+*.lcov
+
+# TypeScript
+*.tsbuildinfo
+
+# OS generated files
+.DS_Store
+.DS_Store?
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+
 # Editor directories and files
 .vscode/*
+.idea/*
 !.vscode/extensions.json
 .idea
 .DS_Store
@@ -22,3 +40,4 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+*~

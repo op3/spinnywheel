@@ -10,6 +10,9 @@ const getInitialNames = (): string[] => {
   if (hash.startsWith('#names=')) {
     try {
       const encoded = hash.slice(7);
+      if (encoded.length > 10000) {
+        throw new Error('Hash too large');
+      }
       const decoded = atob(encoded);
       const decodedNames = JSON.parse(decoded);
       if (Array.isArray(decodedNames)) {

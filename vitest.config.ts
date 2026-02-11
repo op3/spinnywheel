@@ -13,6 +13,12 @@ export default defineConfig({
         classNameStrategy: 'non-scoped',
       },
     },
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'lcov'],
+      include: ['src/**/*.tsx', 'src/**/*.ts'],
+      exclude: ['src/**/*.test.tsx', 'src/**/*.test.ts', 'src/test/**'],
+    },
   },
   resolve: {
     alias: {
