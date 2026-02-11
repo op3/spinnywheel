@@ -1,15 +1,71 @@
 @import '../../definitions.less';
 
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
 .controls {
   display: flex;
   flex-direction: column;
   gap: @space-1;
   width: 300px;
+  position: relative;
+
+  &__label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
 
   &__label {
     font-size: @font-size-sm;
     color: @color-text-primary;
     font-weight: @font-weight-medium;
+  }
+
+  &__toast {
+    position: absolute;
+    top: -52px;
+    left: 0;
+    right: 0;
+    font-size: @font-size-sm;
+    color: @color-white-100;
+    font-weight: @font-weight-medium;
+    background: linear-gradient(135deg, @color-bg-mid 0%, @color-bg-dark 100%);
+    border: 1px solid @color-primary-light;
+    border-radius: @border-radius-md;
+    padding: @space-0-5 @space-0-75;
+    box-shadow: 0 2px 8px rgba(118, 75, 162, 0.4), 0 4px 16px rgba(@color-black, 0.3);
+    animation: toastIn 0.25s ease-out;
+    white-space: nowrap;
+    z-index: @z-index-high;
+
+    &--exiting {
+      animation: toastOut 0.25s ease-in forwards;
+    }
+  }
+
+  &__label-buttons {
+    display: flex;
+    gap: @space-0-5;
   }
 
   &__textarea {
@@ -56,6 +112,34 @@
   font-weight: @font-weight-semibold;
   cursor: pointer;
   transition: all @transition-base;
+
+  &--icon {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: @color-white-10;
+    color: @color-white-100;
+    font-size: @font-size-base;
+    border: 1px solid @color-white-20;
+
+    &:hover:not(:disabled) {
+      background: @color-white-20;
+      border-color: @color-white-30;
+    }
+
+    &:active:not(:disabled) {
+      background: @color-white-20;
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+  }
 
   &--spin {
     background: linear-gradient(135deg, @color-primary-dark 0%, @color-primary-light 100%);
